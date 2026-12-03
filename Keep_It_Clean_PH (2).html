@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<!-- Keep It Clean, PH. Host this file online (e.g., Netlify Drop or GitHub Pages) so YouTube videos can play on the page. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<noscript><style>.page{display:block!important}.nav,#menuBtn,.progress,.pnav{display:none}</style></noscript>
+<title>Keep It Clean, PH | Waste Management Awareness</title>
+<meta name="description" content="A waste management awareness website for the Philippines: learn the problem, watch three videos, take the quiz, and make a pledge.">
+<style>
+:root{--forest:#173F35;--forest2:#28594B;--sage:#E5F0E8;--sage2:#C8DED0;--cream:#F7F5EF;--white:#fff;--earth:#D4A373;--earthbg:#F4E8D9;--text:#25352F;--muted:#4A5E55;--border:#D8E2DA;--shadow:0 10px 30px rgba(23,63,53,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text);line-height:1.7;font-size:17px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--forest2)}
+:focus-visible{outline:3px solid #B5651D;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--forest);color:#fff;padding:10px 16px;border-radius:8px;z-index:3000}
+.skip:focus{left:8px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.1;color:var(--forest);margin-bottom:16px}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.2;color:var(--forest);margin-bottom:14px}
+h3{font-size:20px;color:var(--forest);margin-bottom:10px}
+p{margin-bottom:14px}
+.lead{font-size:19px;color:var(--muted);max-width:720px}
+
+/* Header */
+header{position:sticky;top:0;z-index:1000;background:rgba(247,245,239,.97);border-bottom:1px solid var(--border)}
+.bar{width:min(1200px,92%);margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--forest);font-weight:800;text-decoration:none;background:none;border:none;text-align:left}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.logo{width:42px;height:42px;background:var(--sage);border-radius:12px;display:grid;place-items:center;font-size:22px}
+.nav{display:flex;gap:4px}
+.nav button,.drawer button.dl{border:none;background:none;padding:10px 12px;border-radius:12px;color:var(--muted);font-size:14px;font-weight:700}
+.nav button:hover,.drawer button.dl:hover{background:var(--sage);color:var(--forest)}
+.nav button[aria-current="page"],.drawer button.dl[aria-current="page"]{background:var(--forest);color:#fff}
+#menuBtn{display:none;width:46px;height:46px;border:1px solid var(--border);background:#fff;border-radius:12px;font-size:24px;color:var(--forest)}
+
+/* Drawer */
+#overlay{position:fixed;inset:0;background:rgba(15,35,28,.5);z-index:1100;opacity:0;visibility:hidden;transition:.25s}
+#overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;left:0;height:100%;width:min(320px,86vw);background:var(--cream);z-index:1200;padding:22px;transform:translateX(-105%);transition:transform .3s;overflow-y:auto;visibility:hidden;display:flex;flex-direction:column;gap:6px}
+.drawer.open{transform:none;visibility:visible}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#menuClose{width:42px;height:42px;border:1px solid var(--border);background:#fff;border-radius:12px;font-size:22px}
+.drawer button.dl{width:100%;text-align:left;padding:14px;font-size:16px;color:var(--text)}
+
+/* Layout */
+main{width:min(1100px,92%);margin:auto;padding:26px 0 60px}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}
+.crumbs button{border:none;background:none;color:var(--forest2);font-weight:700;text-decoration:underline}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-size:13px;font-weight:700;color:var(--muted)}
+.track{flex:1;height:6px;background:var(--sage2);border-radius:99px;overflow:hidden}
+#fill{height:100%;background:var(--forest);width:0;transition:width .3s}
+.page{display:none;animation:fade .3s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;background:var(--sage);color:var(--forest2);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:14px}
+.head{margin-bottom:26px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:14px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-p{background:var(--forest);color:#fff}
+.btn-s{background:#fff;color:var(--forest);border-color:var(--border)}
+.btn-s:hover{background:var(--sage)}
+.hero{background:var(--sage);border-radius:26px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;margin-bottom:40px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ph{min-height:260px;border-radius:20px;background:linear-gradient(135deg,#C8DED0,#A9C9B5);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;color:var(--forest)}
+.ph .big{font-size:60px}
+.grid2,.grid3{display:grid;gap:20px}
+.grid2{grid-template-columns:repeat(2,1fr)}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.card .ic{width:52px;height:52px;background:var(--sage);border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:14px}
+.card p{color:var(--muted);font-size:15px}
+.callout{background:var(--sage);border-left:5px solid var(--forest);border-radius:14px;padding:20px 24px;margin:28px 0}
+.callout.earth{background:var(--earthbg);border-left-color:#72502E}
+.callout p:last-child{margin:0}
+.checks{list-style:none;display:grid;gap:8px;font-size:15px}
+.checks li::before{content:"✓ ";color:var(--forest);font-weight:800}
+.gap{margin-top:38px}
+
+/* Videos */
+.video{margin-bottom:34px}
+.frame{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#DDE7DF;margin:12px 0}
+.frame iframe{width:100%;height:100%;border:0}
+.poster{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;text-align:center;background:linear-gradient(135deg,#173F35,#28594B)}
+.play{width:68px;height:68px;border-radius:50%;background:#fff;color:var(--forest);display:grid;place-items:center;font-size:28px;padding-left:5px}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.poster strong{color:#fff;font-size:16px}
+.poster{position:relative;overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.poster>:not(img){position:relative}
+@media print{header,.progress,.pnav,#top,.pbtns,footer,.crumbs{display:none}.page{display:block!important}.frame{display:none}}
+.ref{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:15px}
+.ref h4{font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ref p{padding-left:2em;text-indent:-2em;margin:0;word-break:break-word}
+.note{font-size:14px;color:var(--muted)}
+
+/* Quiz & pledge */
+.box{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.q{font-size:20px;font-weight:700;margin:14px 0}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px;border:1px solid var(--border);background:var(--cream);border-radius:12px;color:var(--text)}
+.opt:hover:not(:disabled){background:var(--sage);border-color:var(--forest)}
+.opt.correct{background:#D8EBDD;border-color:#2F7347}
+.opt.wrong{background:#F4E2DA;border-color:#B5532F}
+.fb{display:none;margin-top:16px;padding:14px;border-radius:12px;background:var(--sage)}
+.fb.show{display:block}
+.qctl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font-weight:700;color:var(--forest)}
+.pledge{background:var(--sage);border-radius:22px;padding:28px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-weight:700;margin-bottom:6px}
+.fg input,.fg textarea{width:100%;padding:13px;border:1px solid #A8B9AE;border-radius:12px;background:#fff;color:var(--text)}
+.fg textarea{min-height:100px;resize:vertical}
+#pledgeOut{display:none;background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:18px}
+#pledgeOut.show{display:block}
+
+/* Page nav & footer */
+.pnav{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--border);margin-top:44px;padding-top:24px}
+.pnav button{display:flex;flex-direction:column;gap:2px;padding:12px 18px;background:#fff;border:1px solid var(--border);border-radius:14px;color:var(--forest);max-width:48%;text-align:left}
+.pnav button:hover{background:var(--sage)}
+.pnav #next{text-align:right;margin-left:auto}
+.pnav small{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+footer{background:var(--forest);color:#fff;padding:30px 0}
+footer div{width:min(1100px,92%);margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px}
+footer p{margin:0}
+footer button{background:none;border:none;color:#fff;font-size:14px;text-decoration:underline;margin-left:12px}
+#top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:none;background:var(--forest);color:#fff;font-size:20px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:.2s;z-index:900}
+#top.show{opacity:1;visibility:visible}
+
+@media(max-width:1000px){.nav{display:none}#menuBtn{display:block}.hero{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){body{font-size:16px}.grid2,.grid3{grid-template-columns:1fr}.hero .btns{flex-direction:column}.hero .btn{width:100%}.box,.pledge{padding:20px}.pnav button{padding:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+
+<header>
+  <div class="bar">
+    <button type="button" class="brand" data-page="home" aria-label="Keep It Clean, PH – go to Home">
+      <span class="logo" aria-hidden="true">🌿</span>
+      <span>KEEP IT CLEAN, PH<small>Waste Management Awareness</small></span>
+    </button>
+    <nav class="nav" id="deskNav" aria-label="Main navigation"></nav>
+    <button type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+  </div>
+</header>
+
+<div id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <div class="top"><strong>Menu</strong><button type="button" id="menuClose" aria-label="Close menu">×</button></div>
+  <nav id="mobNav" aria-label="Mobile navigation"></nav>
+</aside>
+
+<main id="content" tabindex="-1">
+  <div class="crumbs" aria-label="Breadcrumb"><button type="button" data-page="home">Home</button> / <span id="crumb">Home</span></div>
+  <div class="progress"><span id="ptext">Page 1 of 7</span><div class="track"><div id="fill"></div></div></div>
+
+  <!-- 1 HOME -->
+  <section class="page active" id="home" aria-labelledby="h-home">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">WASTE MANAGEMENT AWARENESS</span>
+        <h1 id="h-home">A Cleaner Philippines Starts With Us.</h1>
+        <p class="lead">Proper waste disposal protects our health, our waterways, and our neighborhoods. Learn how waste management works, watch real stories from communities, and take action.</p>
+        <div class="btns">
+          <button type="button" class="btn btn-p" data-page="videos">Watch the Videos →</button>
+          <button type="button" class="btn btn-s" data-page="action">Take Action</button>
+        </div>
+      </div>
+      <div class="ph"><div class="big" aria-hidden="true">🌱</div><strong>A Greener Future</strong></div>
+    </div>
+    <div class="head"><span class="eyebrow">OUR ADVOCACY</span><h2>Why Waste Management Matters</h2></div>
+    <div class="grid3">
+      <article class="card"><div class="ic" aria-hidden="true">🌿</div><h3>Protect Nature</h3><p>Proper disposal protects plants, animals, waterways, and natural habitats.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🏘️</div><h3>Care for Communities</h3><p>Cleaner surroundings make healthier, more pleasant places to live.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🤝</div><h3>Work Together</h3><p>Households, schools, local governments, and organizations are stronger when they cooperate.</p></article>
+    </div>
+    <div class="callout"><h3>A shared responsibility</h3><p>Environmental protection is not only about personal choices. Access to waste collection, recycling facilities, education, and community support also matters.</p></div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="page" id="problem" aria-labelledby="h-problem">
+    <div class="head"><span class="eyebrow">PAGE 2 · THE ISSUE</span><h1 id="h-problem">The Problem of Waste</h1>
+      <p class="lead">Littering and improper disposal happen when waste ends up in streets, drains, rivers, and vacant lots instead of being segregated, collected, and managed.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="ic" aria-hidden="true">🥤</div><h3>Plastic Waste</h3><p>Bottles, bags, sachets, cups, and packaging.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🍱</div><h3>Food Waste</h3><p>Leftovers, food containers, and other organic materials.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">📄</div><h3>Paper Waste</h3><p>Wrappers, flyers, receipts, and disposable items.</p></article>
+    </div>
+    <h2 class="gap">Waste in Philippine Communities</h2>
+    <div class="grid2">
+      <article class="card"><div class="ic" aria-hidden="true">🏙️</div><h3>Cities and Markets</h3><p>Streets, markets, and terminals can accumulate waste when bins and collection are limited.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🌊</div><h3>Waterways and Coasts</h3><p>Waste that reaches drains and rivers can travel to coastal areas and harm water quality and habitats.</p></article>
+    </div>
+    <div class="callout earth"><h3>Remember</h3><p>Waste should not simply be moved from one place to another. It should be segregated, collected, reused, recycled, composted, or disposed of properly.</p></div>
+  </section>
+
+  <!-- 3 CAUSES -->
+  <section class="page" id="causes" aria-labelledby="h-causes">
+    <div class="head"><span class="eyebrow">PAGE 3 · CAUSES</span><h1 id="h-causes">Why Does Improper Disposal Happen?</h1>
+      <p class="lead">Understanding the causes helps us build fair and practical solutions.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="ic" aria-hidden="true">🛍️</div><h3>Single-Use Products</h3><p>Disposable packaging is convenient and adds to the amount of waste produced.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🚮</div><h3>Limited Facilities</h3><p>Some areas have few bins, irregular collection, or little access to recycling.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">📚</div><h3>Limited Awareness</h3><p>People may not know how to segregate waste or what happens when it is not managed.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🏘️</div><h3>Community Challenges</h3><p>Crowded areas and inconsistent services make waste management harder.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🍃</div><h3>Habits</h3><p>Everyday habits and convenience influence how people dispose of waste.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🤝</div><h3>Shared Roles</h3><p>Residents, local governments, businesses, schools, and waste workers all have a part.</p></article>
+    </div>
+    <div class="callout earth"><h3>A fair perspective</h3><p>Not every waste problem comes from individual behavior. Infrastructure, collection systems, affordability, and education also play a major part.</p></div>
+  </section>
+
+  <!-- 4 EFFECTS -->
+  <section class="page" id="effects" aria-labelledby="h-effects">
+    <div class="head"><span class="eyebrow">PAGE 4 · CONSEQUENCES</span><h1 id="h-effects">The Effects of Poor Waste Management</h1>
+      <p class="lead">Unmanaged waste can affect the environment, wildlife, public spaces, and people.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="ic" aria-hidden="true">🐢</div><h3>Wildlife</h3><p>Animals may be harmed when they come into contact with discarded waste.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🌊</div><h3>Water Pollution</h3><p>Waste can enter rivers and coasts and affect aquatic life.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🌧️</div><h3>Clogged Drains</h3><p>Blocked drainage can contribute to flooding during heavy rain.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🏘️</div><h3>Community Cleanliness</h3><p>Litter makes shared spaces less pleasant and costly to maintain.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🌱</div><h3>Land and Soil</h3><p>Improperly discarded materials can contaminate surroundings.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">👥</div><h3>People</h3><p>Poor waste management affects public spaces and community well-being.</p></article>
+    </div>
+    <div class="callout"><h3>Why prevention matters</h3><p>Preventing waste from becoming litter is often more effective than repeatedly cleaning up polluted areas.</p></div>
+  </section>
+
+  <!-- 5 SOLUTIONS + QUIZ -->
+  <section class="page" id="solutions" aria-labelledby="h-solutions">
+    <div class="head"><span class="eyebrow">PAGE 5 · SOLUTIONS</span><h1 id="h-solutions">What Can We Do?</h1>
+      <p class="lead">Small, consistent actions reduce waste and build responsible habits.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="ic" aria-hidden="true">♻️</div><h3>Segregate Waste</h3><p>Separate biodegradable, recyclable, and residual waste following local guidelines.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🛍️</div><h3>Reuse and Reduce</h3><p>Use reusable bags, bottles, and containers, and avoid unnecessary packaging.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🥬</div><h3>Compost</h3><p>Turn food scraps and garden waste into compost instead of sending them to the dump.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🚮</div><h3>Dispose Properly</h3><p>Use designated bins and follow your barangay’s collection schedule.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">🧹</div><h3>Join Cleanups</h3><p>Take part in supervised cleanups with proper equipment and safety measures.</p></article>
+      <article class="card"><div class="ic" aria-hidden="true">📢</div><h3>Spread Awareness</h3><p>Share reliable information with family, classmates, and friends.</p></article>
+    </div>
+
+    <div class="head gap"><span class="eyebrow">INTERACTIVE ACTIVITY</span><h2>Test Your Knowledge</h2></div>
+    <div class="box">
+      <div id="quizMain">
+        <p class="note" id="qProg">Question 1 of 5</p>
+        <p class="q" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="fb" id="qFb" role="status" aria-live="polite"></div>
+        <div class="qctl"><span id="qScore">Score: 0</span><button type="button" class="btn btn-p" id="qNext" disabled>Next Question →</button></div>
+      </div>
+      <div id="quizEnd" hidden>
+        <h2>Quiz Completed! 🌿</h2>
+        <p id="qFinal"></p>
+        <button type="button" class="btn btn-p" id="qRestart">Restart Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 VIDEOS -->
+  <section class="page" id="videos" aria-labelledby="h-videos">
+    <div class="head"><span class="eyebrow">PAGE 6 · WATCH &amp; LEARN</span><h1 id="h-videos">Waste Management in Action</h1>
+      <p class="lead">Watch how local government, households, and communities in the Philippines are tackling waste. Each video has its APA reference below it.</p></div>
+
+    <article class="video">
+      <h2>1. Local Government Action on Garbage</h2>
+      <p>See how Baguio City and its volunteers work to manage garbage collection and keep the city clean.</p>
+      <div class="frame" data-id="9p-kSnfy-XY" data-title="Local Government Action on Garbage, Baguio City, by TeamDomogan Volunteers"><div class="poster"><span class="play" aria-hidden="true">▶</span><strong>Video ready to play</strong></div></div><div class="pbtns"><a class="btn btn-p" href="https://www.youtube.com/watch?v=9p-kSnfy-XY" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><button type="button" class="btn btn-s play-btn" aria-pressed="false">Play on this page</button></div>
+      <p class="note">If the player on this page shows an error, <a href="https://www.youtube.com/watch?v=9p-kSnfy-XY" target="_blank" rel="noopener noreferrer">use this link to watch on YouTube (opens in a new tab)</a>.</p>
+      <div class="ref"><h4>Reference</h4><p>TeamDomogan Volunteers. (n.d.). <em>[Title of video as shown on YouTube]</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=9p-kSnfy-XY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9p-kSnfy-XY</a></p></div>
+    </article>
+
+    <article class="video">
+      <h2>2. Composting and Food Waste</h2>
+      <p>WWF Philippines shows how food scraps can become nutrient-rich soil through composting.</p>
+      <div class="frame" data-id="6k_eLu_-3DI" data-title="Food for the Soil, Be a Soilmate, by WWF Philippines"><div class="poster"><span class="play" aria-hidden="true">▶</span><strong>Video ready to play</strong></div></div><div class="pbtns"><a class="btn btn-p" href="https://www.youtube.com/watch?v=6k_eLu_-3DI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><button type="button" class="btn btn-s play-btn" aria-pressed="false">Play on this page</button></div>
+      <p class="note">If the player on this page shows an error, <a href="https://www.youtube.com/watch?v=6k_eLu_-3DI" target="_blank" rel="noopener noreferrer">use this link to watch on YouTube (opens in a new tab)</a>.</p>
+      <div class="ref"><h4>Reference</h4><p>WWF Philippines. (n.d.). <em>Food for the soil, be a soilmate</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=6k_eLu_-3DI" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=6k_eLu_-3DI</a></p></div>
+    </article>
+
+    <article class="video">
+      <h2>3. Communities Taking Action</h2>
+      <p>Explore how Manila’s zero waste neighborhoods work together to reduce and manage plastic waste.</p>
+      <div class="frame" data-id="N6rFLNvMqns" data-title="The Story of Plastic: Manila's Zero Waste Neighborhoods, by The Story of Stuff Project"><div class="poster"><span class="play" aria-hidden="true">▶</span><strong>Video ready to play</strong></div></div><div class="pbtns"><a class="btn btn-p" href="https://www.youtube.com/watch?v=N6rFLNvMqns" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><button type="button" class="btn btn-s play-btn" aria-pressed="false">Play on this page</button></div>
+      <p class="note">If the player on this page shows an error, <a href="https://www.youtube.com/watch?v=N6rFLNvMqns" target="_blank" rel="noopener noreferrer">use this link to watch on YouTube (opens in a new tab)</a>.</p>
+      <div class="ref"><h4>Reference</h4><p>The Story of Stuff Project. (n.d.). <em>The story of plastic: Manila’s zero waste neighborhoods</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=N6rFLNvMqns" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=N6rFLNvMqns</a></p></div>
+    </article>
+  </section>
+
+  <!-- 7 ACTION -->
+  <section class="page" id="action" aria-labelledby="h-action">
+    <div class="head"><span class="eyebrow">PAGE 7 · TAKE ACTION</span><h1 id="h-action">Be the Change</h1>
+      <p class="lead">Protecting the environment starts with everyday actions that are responsible, supportive, and consistent.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="ic" aria-hidden="true">🏠</div><h3>At Home</h3><ul class="checks"><li>Segregate household waste.</li><li>Compost food scraps.</li><li>Avoid unnecessary waste.</li></ul></article>
+      <article class="card"><div class="ic" aria-hidden="true">🏫</div><h3>At School</h3><ul class="checks"><li>Keep classrooms clean.</li><li>Use designated bins.</li><li>Encourage classmates.</li></ul></article>
+      <article class="card"><div class="ic" aria-hidden="true">🏘️</div><h3>In the Community</h3><ul class="checks"><li>Support local cleanups.</li><li>Follow collection rules.</li><li>Respect public spaces.</li></ul></article>
+    </div>
+
+    <div class="pledge gap">
+      <span class="eyebrow">MY ENVIRONMENTAL PLEDGE</span>
+      <h2>Make a Promise to Our Environment</h2>
+      <p>Choose a simple commitment you can practice in daily life.</p>
+      <form id="pledgeForm">
+        <div class="fg"><label for="pName">Your name (optional)</label><input type="text" id="pName" maxlength="40" autocomplete="name" placeholder="Enter your name"></div>
+        <div class="fg"><label for="pMsg">My commitment</label><textarea id="pMsg" maxlength="250" required placeholder="Example: I will segregate my waste and keep my surroundings clean."></textarea></div>
+        <button type="submit" class="btn btn-p">Create My Pledge 🌱</button>
+      </form>
+      <div id="pledgeOut" aria-live="polite"></div>
+    </div>
+
+    <h2 class="gap">Learn More</h2>
+    <div class="grid2">
+      <article class="card"><div class="ic" aria-hidden="true">📘</div><h3>Republic Act No. 9003</h3><p>The Ecological Solid Waste Management Act of 2000 sets the framework for waste management in the Philippines.</p><a class="btn btn-s" href="https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html" target="_blank" rel="noopener noreferrer">Read the Law →</a></article>
+      <article class="card"><div class="ic" aria-hidden="true">🌍</div><h3>United Nations SDG 12</h3><p>Responsible consumption and production.</p><a class="btn btn-s" href="https://sdgs.un.org/goals/goal12" target="_blank" rel="noopener noreferrer">Learn About SDG 12 →</a></article>
+      <article class="card"><div class="ic" aria-hidden="true">🌊</div><h3>UN Environment Programme</h3><p>Global information on pollution and sustainability.</p><a class="btn btn-s" href="https://www.unep.org/" target="_blank" rel="noopener noreferrer">Visit UNEP →</a></article>
+      <article class="card"><div class="ic" aria-hidden="true">🇵🇭</div><h3>DENR</h3><p>Philippine environmental programs and initiatives.</p><a class="btn btn-s" href="https://www.denr.gov.ph/" target="_blank" rel="noopener noreferrer">Visit DENR →</a></article>
+    </div>
+    <div class="callout"><h3>Every action counts.</h3><p>A cleaner Philippines is possible when people, communities, and organizations work together.</p></div>
+  </section>
+
+  <div class="pnav">
+    <button type="button" id="prev"><small>← Previous</small><strong id="prevT"></strong></button>
+    <button type="button" id="next"><small>Next →</small><strong id="nextT"></strong></button>
+  </div>
+</main>
+
+<footer>
+  <div>
+    <p><strong>🌿 KEEP IT CLEAN, PH</strong><br>A Cleaner Philippines Starts With Us. · Waste Management Awareness Project</p>
+    <p><button type="button" data-page="home">Home</button><button type="button" data-page="videos">Videos</button><button type="button" data-page="action">Take Action</button></p>
+  </div>
+</footer>
+
+<button type="button" id="top" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  "use strict";
+
+  var PAGES = [
+    { id: "home", title: "Home" },
+    { id: "problem", title: "The Problem" },
+    { id: "causes", title: "Causes" },
+    { id: "effects", title: "Effects" },
+    { id: "solutions", title: "Solutions & Quiz" },
+    { id: "videos", title: "Watch & Learn" },
+    { id: "action", title: "Take Action" }
+  ];
+  var current = 0;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Build navigation from one list so menus never go out of sync */
+  var deskNav = $("deskNav"), mobNav = $("mobNav");
+  PAGES.forEach(function (p) {
+    var a = document.createElement("button");
+    a.type = "button"; a.textContent = p.title; a.dataset.page = p.id;
+    deskNav.appendChild(a);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "dl"; b.textContent = p.title; b.dataset.page = p.id;
+    mobNav.appendChild(b);
+  });
+
+  /* Drawer */
+  var drawer = $("drawer"), overlay = $("overlay"), menuBtn = $("menuBtn");
+  function openDrawer() {
+    drawer.classList.add("open"); overlay.classList.add("open");
+    menuBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    $("menuClose").focus();
+  }
+  function closeDrawer() {
+    if (!drawer.classList.contains("open")) return;
+    drawer.classList.remove("open"); overlay.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+  menuBtn.addEventListener("click", openDrawer);
+  $("menuClose").addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+
+  /* Page switching */
+  function showPage(id, updateHash) {
+    var i = PAGES.findIndex(function (p) { return p.id === id; });
+    if (i === -1) return;
+    current = i;
+    document.querySelectorAll(".page").forEach(function (s) { s.classList.toggle("active", s.id === id); });
+    document.querySelectorAll("#deskNav button, #mobNav button").forEach(function (b) {
+      if (b.dataset.page === id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    $("crumb").textContent = PAGES[i].title;
+    $("ptext").textContent = "Page " + (i + 1) + " of " + PAGES.length;
+    $("fill").style.width = ((i + 1) / PAGES.length * 100) + "%";
+    $("prev").style.visibility = i === 0 ? "hidden" : "visible";
+    if (i > 0) $("prevT").textContent = PAGES[i - 1].title;
+    $("nextT").textContent = i === PAGES.length - 1 ? "Return to Home" : PAGES[i + 1].title;
+    document.title = PAGES[i].title + " | Keep It Clean, PH";
+    if (updateHash !== false) {
+      try { history.replaceState(null, "", "#" + id); } catch (e) { /* file:// or sandbox: ignore */ }
+    }
+    closeDrawer();
+    window.scrollTo({ top: 0 });
+    $("content").focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-page]");
+    if (el) showPage(el.dataset.page);
+  });
+  $("prev").addEventListener("click", function () { if (current > 0) showPage(PAGES[current - 1].id); });
+  $("next").addEventListener("click", function () {
+    showPage(current >= PAGES.length - 1 ? "home" : PAGES[current + 1].id);
+  });
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.replace("#", "");
+    if (id && id !== PAGES[current].id) showPage(id, false);
+  });
+
+  /* Back to top */
+  var topBtn = $("top");
+  window.addEventListener("scroll", function () { topBtn.classList.toggle("show", window.scrollY > 400); });
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* Quiz */
+  var QUIZ = [
+    { q: "What is the proper way to dispose of waste?", o: ["Throw it anywhere", "Place it in the appropriate waste bin", "Leave it on the sidewalk", "Throw it into a river"], a: 1, e: "Waste should be segregated and disposed of according to local guidelines." },
+    { q: "Which practice helps reduce plastic waste?", o: ["Using disposable bags every time", "Throwing plastic into waterways", "Using reusable bags", "Leaving packaging outside"], a: 2, e: "Reusable bags reduce the need for single-use plastic." },
+    { q: "What can be done with food scraps instead of throwing them away?", o: ["Burn them", "Compost them", "Put them in the drain", "Leave them in the street"], a: 1, e: "Composting turns food waste into soil nutrients." },
+    { q: "Why is littering harmful to waterways?", o: ["It makes water cleaner", "It can contribute to pollution", "It helps aquatic animals", "It improves drainage"], a: 1, e: "Waste in waterways harms water quality and aquatic habitats." },
+    { q: "Who has a role in protecting the environment?", o: ["Only the government", "Only students", "Only businesses", "Individuals and communities working together"], a: 3, e: "It is a shared responsibility among individuals, communities, organizations, and government." }
+  ];
+  var qi = 0, score = 0, answered = false;
+
+  function loadQ() {
+    var item = QUIZ[qi];
+    answered = false;
+    $("qProg").textContent = "Question " + (qi + 1) + " of " + QUIZ.length;
+    $("qText").textContent = item.q;
+    $("qFb").textContent = ""; $("qFb").classList.remove("show");
+    $("qNext").disabled = true;
+    $("qNext").textContent = qi === QUIZ.length - 1 ? "See Results →" : "Next Question →";
+    var box = $("qOpts"); box.innerHTML = "";
+    item.o.forEach(function (text, idx) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function () { answer(idx, b); });
+      box.appendChild(b);
+    });
+  }
+  function answer(idx, btn) {
+    if (answered) return;
+    answered = true;
+    var item = QUIZ[qi], all = $("qOpts").querySelectorAll(".opt");
+    all.forEach(function (b) { b.disabled = true; });
+    if (idx === item.a) {
+      score++; btn.classList.add("correct");
+      $("qFb").textContent = "Correct! " + item.e;
+    } else {
+      btn.classList.add("wrong"); all[item.a].classList.add("correct");
+      $("qFb").textContent = "Not quite. " + item.e;
+    }
+    $("qFb").classList.add("show");
+    $("qScore").textContent = "Score: " + score;
+    $("qNext").disabled = false;
+    $("qNext").focus();
+  }
+  $("qNext").addEventListener("click", function () {
+    qi++;
+    if (qi >= QUIZ.length) {
+      $("quizMain").hidden = true; $("quizEnd").hidden = false;
+      $("qFinal").textContent = "You scored " + score + " out of " + QUIZ.length + ". Keep learning and practicing responsible habits!";
+      return;
+    }
+    loadQ();
+  });
+  $("qRestart").addEventListener("click", function () {
+    qi = 0; score = 0;
+    $("qScore").textContent = "Score: 0";
+    $("quizMain").hidden = false; $("quizEnd").hidden = true;
+    loadQ();
+  });
+
+  /* Pledge */
+  $("pledgeForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("pName").value.trim(), msg = $("pMsg").value.trim();
+    if (!msg) { $("pMsg").focus(); return; }
+    var out = $("pledgeOut");
+    out.innerHTML = "";
+    [["h3", "🌿 My Environmental Pledge"],
+     ["p", name ? "Made by: " + name : "Made by an environmental advocate"],
+     ["p", msg],
+     ["p", "I will do my part to help protect our environment and encourage responsible waste management."]
+    ].forEach(function (pair) {
+      var el = document.createElement(pair[0]);
+      el.textContent = pair[1];   /* textContent keeps user input safe */
+      out.appendChild(el);
+    });
+    out.classList.add("show");
+    out.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* Videos: plays inside the page when hosted (http/https); shows a card + YouTube link otherwise */
+  var HOSTED = location.protocol === "http:" || location.protocol === "https:";
+
+  document.querySelectorAll(".video").forEach(function (wrap) {
+    var f = wrap.querySelector(".frame"), btn = wrap.querySelector(".play-btn");
+    if (!f || !btn) return;
+    var posterHTML, note = null;
+
+    /* thumbnail behind the card (hidden automatically if it cannot load) */
+    var img = document.createElement("img");
+    img.alt = ""; img.loading = "lazy";
+    img.src = "https://i.ytimg.com/vi/" + f.dataset.id + "/hqdefault.jpg";
+    img.onerror = function () { img.remove(); posterHTML = f.innerHTML; };
+    f.querySelector(".poster").prepend(img);
+    posterHTML = f.innerHTML;
+
+    function open(autoplay) {
+      var src = "https://www.youtube.com/embed/" + f.dataset.id + "?rel=0&playsinline=1&autoplay=" + (autoplay ? 1 : 0);
+      if (HOSTED) {
+        src += "&origin=" + encodeURIComponent(location.origin);
+      } else if (!note) {
+        note = document.createElement("p");
+        note.className = "note";
+        note.textContent = "This page is open as a local file, so YouTube blocks the player (Error 153). Use “Watch on YouTube”, or host the site online.";
+        wrap.querySelector(".pbtns").insertAdjacentElement("afterend", note);
+      }
+      var ifr = document.createElement("iframe");
+      ifr.src = src; ifr.title = f.dataset.title; ifr.loading = "lazy";
+      ifr.allow = "encrypted-media; picture-in-picture; fullscreen";
+      ifr.allowFullscreen = true;
+      ifr.referrerPolicy = "strict-origin-when-cross-origin";
+      f.innerHTML = ""; f.appendChild(ifr);
+      btn.textContent = "Close player"; btn.setAttribute("aria-pressed", "true");
+    }
+    function close() {
+      f.innerHTML = posterHTML;
+      btn.textContent = "Play on this page"; btn.setAttribute("aria-pressed", "false");
+      if (note) { note.remove(); note = null; }
+    }
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("aria-pressed") === "true") close(); else open(true);
+    });
+    if (HOSTED) open(false);   /* online: players are ready on the page, no extra click needed */
+  });
+
+  /* Start */
+  loadQ();
+  var start = location.hash.replace("#", "");
+  showPage(PAGES.some(function (p) { return p.id === start; }) ? start : "home", false);
+})();
+</script>
+</body>
+</html>
